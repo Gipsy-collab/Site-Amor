@@ -1,0 +1,254 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, #ff9acb 0, transparent 35%),
+    radial-gradient(circle at bottom right, #8f6bff 0, transparent 35%),
+    linear-gradient(135deg, #130019, #250033 45%, #090010);
+  color: white;
+  overflow-x: hidden;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.45);
+  animation: floatUp 7s linear infinite;
+  font-size: 22px;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(110vh) scale(0.7) rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-10vh) scale(1.5) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: min(980px, 92%);
+  margin: auto;
+  padding: 42px 0 70px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+  border-radius: 28px;
+  padding: 34px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  margin-bottom: 26px;
+}
+
+.hero {
+  min-height: 88vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  line-height: 1;
+  margin-bottom: 18px;
+}
+
+h2 {
+  margin-bottom: 14px;
+}
+
+.gradient {
+  background: linear-gradient(90deg, #fff, #ffd1eb, #cfc3ff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+p {
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.btn {
+  margin-top: 24px;
+  border: 0;
+  padding: 15px 26px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff4fa3, #8f6bff);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(255, 79, 163, 0.38);
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  filter: brightness(1.08);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.mini {
+  padding: 22px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.mini h3 {
+  margin-bottom: 10px;
+  color: #ffd1eb;
+}
+
+.counter {
+  font-size: clamp(2rem, 7vw, 4.2rem);
+  font-weight: 800;
+  margin: 18px 0 6px;
+}
+
+.secret {
+  display: none;
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.14);
+  animation: appear 0.5s ease forwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.reveal {
+  position: relative;
+  overflow: hidden;
+}
+
+.reveal img {
+  filter: blur(8px) brightness(0.55);
+  transform: scale(1.08);
+  transition: 0.5s ease;
+}
+
+.reveal .cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(40, 0, 55, 0.65);
+  color: rgb(255, 255, 255);
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: 0.5s ease;
+}
+
+.reveal:hover img {
+  filter: blur(0) brightness(1);
+  transform: scale(1);
+}
+
+.reveal:hover .cover {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.photo {
+  height: 280px; /* ajuste se quiser maior */
+  overflow: hidden;
+
+  border-radius: 22px;
+
+  display: block;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.18),
+    rgba(255,255,255,.06)
+  );
+
+  border: 1px dashed rgba(255,255,255,.35);
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  border-radius:22px;
+
+  display:block;
+}
+
+.quiz button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: white;
+  border-radius: 14px;
+  padding: 14px;
+  cursor: pointer;
+}
+
+.quiz button:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+#quizResult {
+  margin-top: 16px;
+  font-weight: bold;
+  color: #ffd1eb;
+}
+
+footer {
+  text-align: center;
+  opacity: 0.8;
+  margin-top: 34px;
+}
